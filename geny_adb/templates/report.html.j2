@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>geny-adb device report — {{ report.device }}</title>
+    <style>
+        :root {
+            --fg: #1a1a1a;
+            --bg: #ffffff;
+            --muted: #6c757d;
+            --accent: #3b82f6;
+            --border: #e5e7eb;
+            --code-bg: #f8fafc;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --fg: #f3f4f6;
+                --bg: #0f172a;
+                --muted: #9ca3af;
+                --accent: #60a5fa;
+                --border: #1f2937;
+                --code-bg: #111827;
+            }
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 32px 24px;
+            background: var(--bg);
+            color: var(--fg);
+            line-height: 1.45;
+        }
+        header {
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 12px;
+            margin-bottom: 24px;
+        }
+        header h1 {
+            margin: 0 0 4px;
+            font-size: 22px;
+        }
+        header .meta {
+            color: var(--muted);
+            font-size: 14px;
+        }
+        section {
+            margin-bottom: 24px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        section > h2 {
+            margin: 0;
+            padding: 10px 16px;
+            background: var(--code-bg);
+            font-size: 15px;
+            font-weight: 600;
+            text-transform: capitalize;
+            color: var(--accent);
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+        }
+        section .body {
+            padding: 12px 16px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        td {
+            padding: 6px 10px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+        td.key {
+            width: 30%;
+            font-weight: 600;
+            color: var(--accent);
+            word-break: break-word;
+        }
+        td.value {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        pre {
+            margin: 0;
+            background: var(--code-bg);
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            line-height: 1.45;
+            max-height: 480px;
+            overflow: auto;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+        }
+        ul.list {
+            margin: 0;
+            padding-left: 20px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+            font-size: 12px;
+            max-height: 480px;
+            overflow: auto;
+        }
+        details > summary {
+            cursor: pointer;
+            color: var(--accent);
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>geny-adb device report</h1>
+    <div class="meta">
+        Device <strong>{{ report.device }}</strong>
+        — generated at {{ report.generated_at }}
+    </div>
+</header>
+
+{% for name, data in report.sections.items() %}
+<section>
+    <h2>{{ name }}</h2>
+    <div class="body">
+        {% if data is mapping %}
+            <table>
+                {% for key, value in data.items() %}
+                    <tr>
+                        <td class="key">{{ key }}</td>
+                        <td class="value">{{ value }}</td>
+                    </tr>
+                {% endfor %}
+            </table>
+        {% elif data is iterable and data is not string %}
+            <ul class="list">
+                {% for item in data %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <pre>{{ data }}</pre>
+        {% endif %}
+    </div>
+</section>
+{% endfor %}
+
+</body>
+</html>

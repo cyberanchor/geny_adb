@@ -1,0 +1,162 @@
+# Google Pixel 8 (shiba, Android 14) fingerprint profile.
+#
+# Designed for Genymotion x86/x86_64 emulators with adb root + remount
+# available. Based on Pixel 8 GA release build numbers and codenames.
+#
+# IMPORTANT: anti-detection-related keys (ro.kernel.qemu, ro.debuggable,
+# ro.secure, ro.allow.mock.location) are KEPT in line with the
+# samsung_s10 profile policy — review carefully before adjusting.
+
+name: "Google Pixel 8 (shiba)"
+description: >-
+  Genymotion fingerprint profile that mimics a stock Google Pixel 8 (Tensor G3, Android 14).
+
+paths:
+  - /system/build.prop
+  - /system/vendor/build.prop
+  - /system/vendor/odm/etc/build.prop
+  - /system/vendor/odm_dlkm/etc/build.prop
+  - /system/vendor/vendor_dlkm/etc/build.prop
+  - /system/system_ext/etc/build.prop
+  - /system/system_dlkm/etc/build.prop
+  - /system/product/etc/build.prop
+
+common:
+  # ----- core identity -----
+  ro.product.model: "Pixel 8"
+  ro.product.name: "shiba"
+  ro.product.device: "shiba"
+  ro.product.brand: "google"
+  ro.product.manufacturer: "Google"
+  ro.product.board: "shiba"
+
+  # ----- CPU -----
+  ro.product.cpu.abi: "arm64-v8a"
+  ro.product.cpu.abilist: "arm64-v8a,armeabi-v7a,armeabi"
+  ro.product.cpu.abilist32: "armeabi-v7a,armeabi"
+  ro.product.cpu.abilist64: "arm64-v8a"
+
+  # ----- build metadata -----
+  ro.build.fingerprint: "google/shiba/shiba:14/UQ1A.240205.004/11269751:user/release-keys"
+  ro.build.id: "UQ1A.240205.004"
+  ro.build.display.id: "UQ1A.240205.004"
+  ro.build.description: "shiba-user 14 UQ1A.240205.004 11269751 release-keys"
+  ro.build.flavor: "shiba-user"
+  ro.build.product: "shiba"
+  ro.build.version.incremental: "11269751"
+  ro.build.version.release: "14"
+  ro.build.version.sdk: "34"
+  ro.build.version.security_patch: "2024-02-05"
+  ro.build.tags: "release-keys"
+  ro.build.type: "user"
+  ro.build.user: "android-build"
+  ro.build.host: "abfarm-2004-0023"
+  ro.build.official.release: "true"
+  ro.build.characteristics: "nosdcard"
+
+  # ----- platform / hardware -----
+  ro.board.platform: "zuma"
+  ro.hardware: "shiba"
+  ro.hardware.chipname: "zuma"
+  ro.boot.hardware: "shiba"
+  ro.opengles.version: "196610"
+
+  # ----- bootimage -----
+  ro.product.bootimage.device: "shiba"
+  ro.product.bootimage.manufacturer: "Google"
+  ro.product.bootimage.model: "Pixel 8"
+  ro.product.bootimage.name: "shiba"
+
+  # ----- anti-detection keys (kept on user request) -----
+  ro.genymotion.device.version: "1"
+  ro.genymotion.version: "3.1.0"
+  ro.kernel.qemu: "1"
+  ro.debuggable: "1"
+  ro.allow.mock.location: "0"
+  ro.secure: "1"
+  ro.product.first_api_level: "34"
+
+  # ----- dalvik tuning -----
+  dalvik.vm.heapsize: "512m"
+  dalvik.vm.dex2oat-Xms: "64m"
+  dalvik.vm.dex2oat-Xmx: "512m"
+  dalvik.vm.usejit: "true"
+  dalvik.vm.usejitprofiles: "true"
+
+per_file:
+  /system/vendor/build.prop:
+    ro.product.vendor.brand: "google"
+    ro.product.vendor.device: "shiba"
+    ro.product.vendor.manufacturer: "Google"
+    ro.product.vendor.model: "Pixel 8"
+    ro.product.vendor.name: "shiba"
+    ro.vendor.build.fingerprint: "google/shiba/shiba:14/UQ1A.240205.004/11269751:user/release-keys"
+    ro.vendor.build.id: "UQ1A.240205.004"
+    ro.vendor.build.type: "user"
+    ro.vendor.build.tags: "release-keys"
+
+  /system/vendor/odm/etc/build.prop:
+    ro.product.odm.brand: "google"
+    ro.product.odm.device: "shiba"
+    ro.product.odm.manufacturer: "Google"
+    ro.product.odm.model: "Pixel 8"
+    ro.product.odm.name: "shiba"
+    ro.odm.build.fingerprint: "google/shiba/shiba:14/UQ1A.240205.004/11269751:user/release-keys"
+    ro.odm.build.id: "UQ1A.240205.004"
+    ro.odm.build.type: "user"
+    ro.odm.build.tags: "release-keys"
+
+  /system/vendor/odm_dlkm/etc/build.prop:
+    ro.product.odm_dlkm.brand: "google"
+    ro.product.odm_dlkm.device: "shiba"
+    ro.product.odm_dlkm.manufacturer: "Google"
+    ro.product.odm_dlkm.model: "Pixel 8"
+    ro.product.odm_dlkm.name: "shiba"
+    ro.odm_dlkm.build.fingerprint: "google/shiba/shiba:14/UQ1A.240205.004/11269751:user/release-keys"
+    ro.odm_dlkm.build.id: "UQ1A.240205.004"
+    ro.odm_dlkm.build.type: "user"
+    ro.odm_dlkm.build.tags: "release-keys"
+
+  /system/vendor/vendor_dlkm/etc/build.prop:
+    ro.product.vendor_dlkm.brand: "google"
+    ro.product.vendor_dlkm.device: "shiba"
+    ro.product.vendor_dlkm.manufacturer: "Google"
+    ro.product.vendor_dlkm.model: "Pixel 8"
+    ro.product.vendor_dlkm.name: "shiba"
+    ro.vendor_dlkm.build.fingerprint: "google/shiba/shiba:14/UQ1A.240205.004/11269751:user/release-keys"
+    ro.vendor_dlkm.build.id: "UQ1A.240205.004"
+    ro.vendor_dlkm.build.type: "user"
+    ro.vendor_dlkm.build.tags: "release-keys"
+
+  /system/system_ext/etc/build.prop:
+    ro.product.system_ext.brand: "google"
+    ro.product.system_ext.device: "shiba"
+    ro.product.system_ext.manufacturer: "Google"
+    ro.product.system_ext.model: "Pixel 8"
+    ro.product.system_ext.name: "shiba"
+    ro.system_ext.build.fingerprint: "google/shiba/shiba:14/UQ1A.240205.004/11269751:user/release-keys"
+    ro.system_ext.build.id: "UQ1A.240205.004"
+    ro.system_ext.build.type: "user"
+    ro.system_ext.build.tags: "release-keys"
+
+  /system/system_dlkm/etc/build.prop:
+    ro.product.system_dlkm.brand: "google"
+    ro.product.system_dlkm.device: "shiba"
+    ro.product.system_dlkm.manufacturer: "Google"
+    ro.product.system_dlkm.model: "Pixel 8"
+    ro.product.system_dlkm.name: "shiba"
+    ro.system_dlkm.build.fingerprint: "google/shiba/shiba:14/UQ1A.240205.004/11269751:user/release-keys"
+    ro.system_dlkm.build.id: "UQ1A.240205.004"
+    ro.system_dlkm.build.type: "user"
+    ro.system_dlkm.build.tags: "release-keys"
+
+  /system/product/etc/build.prop:
+    ro.product.product.brand: "google"
+    ro.product.product.device: "shiba"
+    ro.product.product.manufacturer: "Google"
+    ro.product.product.model: "Pixel 8"
+    ro.product.product.name: "shiba"
+    ro.product.build.fingerprint: "google/shiba/shiba:14/UQ1A.240205.004/11269751:user/release-keys"
+    ro.product.build.id: "UQ1A.240205.004"
+    ro.product.build.type: "user"
+    ro.product.build.tags: "release-keys"

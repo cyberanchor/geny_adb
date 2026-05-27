@@ -1,0 +1,168 @@
+# Xiaomi 13 (fuxi, 2211133G, Android 14 / MIUI 14 → HyperOS) profile.
+#
+# Designed for Genymotion x86/x86_64 emulators with adb root + remount
+# available. Snapdragon 8 Gen 2 (SM8550), MIUI / HyperOS V816 build.
+#
+# IMPORTANT: anti-detection-related keys (ro.kernel.qemu, ro.debuggable,
+# ro.secure, ro.allow.mock.location) are KEPT in line with the
+# samsung_s10 profile policy — review carefully before adjusting.
+
+name: "Xiaomi 13 (fuxi, 2211133G)"
+description: >-
+  Genymotion fingerprint profile that mimics a stock Xiaomi 13 (fuxi, Snapdragon 8 Gen 2,
+  Android 14 / HyperOS).
+
+paths:
+  - /system/build.prop
+  - /system/vendor/build.prop
+  - /system/vendor/odm/etc/build.prop
+  - /system/vendor/odm_dlkm/etc/build.prop
+  - /system/vendor/vendor_dlkm/etc/build.prop
+  - /system/system_ext/etc/build.prop
+  - /system/system_dlkm/etc/build.prop
+  - /system/product/etc/build.prop
+
+common:
+  # ----- core identity -----
+  ro.product.model: "2211133G"
+  ro.product.name: "fuxi_global"
+  ro.product.device: "fuxi"
+  ro.product.brand: "Xiaomi"
+  ro.product.manufacturer: "Xiaomi"
+  ro.product.board: "kalama"
+
+  # ----- CPU -----
+  ro.product.cpu.abi: "arm64-v8a"
+  ro.product.cpu.abilist: "arm64-v8a,armeabi-v7a,armeabi"
+  ro.product.cpu.abilist32: "armeabi-v7a,armeabi"
+  ro.product.cpu.abilist64: "arm64-v8a"
+
+  # ----- build metadata -----
+  ro.build.fingerprint: "Xiaomi/fuxi_global/fuxi:14/UKQ1.230917.001/V816.0.5.0.UMCMIXM:user/release-keys"
+  ro.build.id: "UKQ1.230917.001"
+  ro.build.display.id: "UKQ1.230917.001 release-keys"
+  ro.build.description: "fuxi_global-user 14 UKQ1.230917.001 V816.0.5.0.UMCMIXM release-keys"
+  ro.build.flavor: "fuxi_global-user"
+  ro.build.product: "fuxi"
+  ro.build.version.incremental: "V816.0.5.0.UMCMIXM"
+  ro.build.version.release: "14"
+  ro.build.version.sdk: "34"
+  ro.build.version.security_patch: "2024-01-01"
+  ro.build.tags: "release-keys"
+  ro.build.type: "user"
+  ro.build.user: "builder"
+  ro.build.host: "pangu-build-component-system-660697-tmcgr-pcgfr"
+  ro.build.official.release: "true"
+  ro.build.characteristics: "nosdcard"
+
+  # ----- platform / hardware -----
+  ro.board.platform: "kalama"
+  ro.hardware: "qcom"
+  ro.hardware.chipname: "SM8550"
+  ro.boot.hardware: "qcom"
+  ro.opengles.version: "196610"
+
+  # ----- bootimage -----
+  ro.product.bootimage.device: "fuxi"
+  ro.product.bootimage.manufacturer: "Xiaomi"
+  ro.product.bootimage.model: "2211133G"
+  ro.product.bootimage.name: "fuxi_global"
+
+  # ----- Xiaomi-specific -----
+  ro.miui.ui.version.code: "14"
+  ro.miui.ui.version.name: "V816"
+  ro.miui.version.code_time: "1700000000"
+
+  # ----- anti-detection keys (kept on user request) -----
+  ro.genymotion.device.version: "1"
+  ro.genymotion.version: "3.1.0"
+  ro.kernel.qemu: "1"
+  ro.debuggable: "1"
+  ro.allow.mock.location: "0"
+  ro.secure: "1"
+  ro.product.first_api_level: "33"
+
+  # ----- dalvik tuning -----
+  dalvik.vm.heapsize: "512m"
+  dalvik.vm.dex2oat-Xms: "64m"
+  dalvik.vm.dex2oat-Xmx: "512m"
+  dalvik.vm.usejit: "true"
+  dalvik.vm.usejitprofiles: "true"
+
+per_file:
+  /system/vendor/build.prop:
+    ro.product.vendor.brand: "Xiaomi"
+    ro.product.vendor.device: "fuxi"
+    ro.product.vendor.manufacturer: "Xiaomi"
+    ro.product.vendor.model: "2211133G"
+    ro.product.vendor.name: "fuxi_global"
+    ro.vendor.build.fingerprint: "Xiaomi/fuxi_global/fuxi:14/UKQ1.230917.001/V816.0.5.0.UMCMIXM:user/release-keys"
+    ro.vendor.build.id: "UKQ1.230917.001"
+    ro.vendor.build.type: "user"
+    ro.vendor.build.tags: "release-keys"
+
+  /system/vendor/odm/etc/build.prop:
+    ro.product.odm.brand: "Xiaomi"
+    ro.product.odm.device: "fuxi"
+    ro.product.odm.manufacturer: "Xiaomi"
+    ro.product.odm.model: "2211133G"
+    ro.product.odm.name: "fuxi_global"
+    ro.odm.build.fingerprint: "Xiaomi/fuxi_global/fuxi:14/UKQ1.230917.001/V816.0.5.0.UMCMIXM:user/release-keys"
+    ro.odm.build.id: "UKQ1.230917.001"
+    ro.odm.build.type: "user"
+    ro.odm.build.tags: "release-keys"
+
+  /system/vendor/odm_dlkm/etc/build.prop:
+    ro.product.odm_dlkm.brand: "Xiaomi"
+    ro.product.odm_dlkm.device: "fuxi"
+    ro.product.odm_dlkm.manufacturer: "Xiaomi"
+    ro.product.odm_dlkm.model: "2211133G"
+    ro.product.odm_dlkm.name: "fuxi_global"
+    ro.odm_dlkm.build.fingerprint: "Xiaomi/fuxi_global/fuxi:14/UKQ1.230917.001/V816.0.5.0.UMCMIXM:user/release-keys"
+    ro.odm_dlkm.build.id: "UKQ1.230917.001"
+    ro.odm_dlkm.build.type: "user"
+    ro.odm_dlkm.build.tags: "release-keys"
+
+  /system/vendor/vendor_dlkm/etc/build.prop:
+    ro.product.vendor_dlkm.brand: "Xiaomi"
+    ro.product.vendor_dlkm.device: "fuxi"
+    ro.product.vendor_dlkm.manufacturer: "Xiaomi"
+    ro.product.vendor_dlkm.model: "2211133G"
+    ro.product.vendor_dlkm.name: "fuxi_global"
+    ro.vendor_dlkm.build.fingerprint: "Xiaomi/fuxi_global/fuxi:14/UKQ1.230917.001/V816.0.5.0.UMCMIXM:user/release-keys"
+    ro.vendor_dlkm.build.id: "UKQ1.230917.001"
+    ro.vendor_dlkm.build.type: "user"
+    ro.vendor_dlkm.build.tags: "release-keys"
+
+  /system/system_ext/etc/build.prop:
+    ro.product.system_ext.brand: "Xiaomi"
+    ro.product.system_ext.device: "fuxi"
+    ro.product.system_ext.manufacturer: "Xiaomi"
+    ro.product.system_ext.model: "2211133G"
+    ro.product.system_ext.name: "fuxi_global"
+    ro.system_ext.build.fingerprint: "Xiaomi/fuxi_global/fuxi:14/UKQ1.230917.001/V816.0.5.0.UMCMIXM:user/release-keys"
+    ro.system_ext.build.id: "UKQ1.230917.001"
+    ro.system_ext.build.type: "user"
+    ro.system_ext.build.tags: "release-keys"
+
+  /system/system_dlkm/etc/build.prop:
+    ro.product.system_dlkm.brand: "Xiaomi"
+    ro.product.system_dlkm.device: "fuxi"
+    ro.product.system_dlkm.manufacturer: "Xiaomi"
+    ro.product.system_dlkm.model: "2211133G"
+    ro.product.system_dlkm.name: "fuxi_global"
+    ro.system_dlkm.build.fingerprint: "Xiaomi/fuxi_global/fuxi:14/UKQ1.230917.001/V816.0.5.0.UMCMIXM:user/release-keys"
+    ro.system_dlkm.build.id: "UKQ1.230917.001"
+    ro.system_dlkm.build.type: "user"
+    ro.system_dlkm.build.tags: "release-keys"
+
+  /system/product/etc/build.prop:
+    ro.product.product.brand: "Xiaomi"
+    ro.product.product.device: "fuxi"
+    ro.product.product.manufacturer: "Xiaomi"
+    ro.product.product.model: "2211133G"
+    ro.product.product.name: "fuxi_global"
+    ro.product.build.fingerprint: "Xiaomi/fuxi_global/fuxi:14/UKQ1.230917.001/V816.0.5.0.UMCMIXM:user/release-keys"
+    ro.product.build.id: "UKQ1.230917.001"
+    ro.product.build.type: "user"
+    ro.product.build.tags: "release-keys"

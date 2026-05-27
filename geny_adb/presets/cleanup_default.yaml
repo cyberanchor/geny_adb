@@ -1,0 +1,34 @@
+# Default 'cleanup' preset.
+#
+# Reproduces the original id_cleanup.sh by zeroing out the most common
+# device identifiers and forcing Android to regenerate them on the next
+# boot. Always run with --reboot for a clean re-roll.
+
+secure_settings:
+  - android_id
+  - advertising_id
+  - bluetooth_address
+
+remove_files:
+  - /data/system/users/0/accounts.db
+  - /data/system/users/0/accounts.db-journal
+  - /data/system/users/0/photo.png
+  - /data/system/users/0/settings_ssaid.xml
+  - /data/system/sync/accounts.xml
+  - /data/system/sync/pending.xml
+  - /data/system/sync/stats.bin
+  - /data/system/sync/status.bin
+
+clear_packages:
+  - com.google.android.ext.services
+  - com.google.android.ext.shared
+  - com.google.android.gsf
+  - com.google.android.gsf.login
+  - com.google.android.onetimeinitializer
+  - com.google.android.backuptransport
+  - com.google.android.gms
+  - com.google.android.gms.setup
+  - com.google.android.instantapps.supervisor
+  - com.android.packageinstaller
+  - com.android.providers.downloads
+  - com.android.vending

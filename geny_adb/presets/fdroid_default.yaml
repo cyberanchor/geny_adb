@@ -1,0 +1,25 @@
+# Default 'apk install' preset (F-Droid).
+
+packages:
+  - org.fdroid.fdroid
+  - com.termux
+  - com.termux.api
+  - org.fossify.clock
+  - org.fossify.keyboard
+  - org.fossify.contacts
+  - org.fossify.gallery
+  - org.fossify.filemanager
+  - org.fossify.calendar
+  - org.fossify.messages
+  - org.fossify.phone
+  - com.kgurgul.cpuinfo
+
+  # NOTE: Telegram is intentionally not in this preset.
+  # It is not published on the main F-Droid repository
+  # (https://f-droid.org/repo). To install it from the official
+  # Telegram repo, run:
+  #
+  #   geny-adb apk install --repo-url https://updates.tdlib.org/tsupport/fdroid/repo \
+  #                        --package org.telegram.messenger
+  #
+  # or grab the APK directly from https://telegram.org/dl/android/apk.

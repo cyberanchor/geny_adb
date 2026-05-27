@@ -1,0 +1,183 @@
+# Samsung Galaxy S10 (SM-G973F, "beyond1lteeea") fingerprint profile.
+#
+# Source data:
+#   - build.prop / build.prop_ extracts shipped with the original toolkit
+#   - build.prop_mod.py (per-partition mapping)
+#   - s10_info.txt (cross-checked against the real device sheet)
+#
+# Notes
+# -----
+# * The user explicitly requested that anti-detection-related keys
+#   stay as in the original build.prop_mod.py. Inspect carefully before
+#   changing values (some of them — e.g. ro.kernel.qemu=1 — are debatable
+#   from a fingerprinting perspective but were retained on request).
+# * `paths` lists every build.prop the `prop apply` command will touch.
+# * `common` is applied to every file; `per_file[<path>]` overrides
+#   `common` for that specific file (per-partition keys live there).
+
+name: "Samsung Galaxy S10 (SM-G973F)"
+description: >-
+  Genymotion fingerprint profile that mimics a stock Samsung Galaxy S10 (Beyond 1, exynos9820).
+  Designed for Genymotion x86/x86_64 emulators with adb root + remount available.
+
+paths:
+  - /system/build.prop
+  - /system/vendor/build.prop
+  - /system/vendor/odm/etc/build.prop
+  - /system/vendor/odm_dlkm/etc/build.prop
+  - /system/vendor/vendor_dlkm/etc/build.prop
+  - /system/system_ext/etc/build.prop
+  - /system/system_dlkm/etc/build.prop
+  - /system/product/etc/build.prop
+
+common:
+  # ----- core identity -----
+  ro.product.model: "SM-G973F"
+  ro.product.name: "beyond1lteeea"
+  ro.product.device: "beyond1"
+  ro.product.brand: "samsung"
+  ro.product.manufacturer: "samsung"
+  ro.product.board: "exynos9820"
+
+  # ----- CPU -----
+  ro.product.cpu.abi: "arm64-v8a"
+  ro.product.cpu.abilist: "arm64-v8a,armeabi-v7a,armeabi"
+  ro.product.cpu.abilist32: "armeabi-v7a,armeabi"
+  ro.product.cpu.abilist64: "arm64-v8a"
+
+  # ----- build metadata -----
+  ro.build.fingerprint: "samsung/beyond1lteeea/beyond1:12/SP1A.210812.016/G973FXXSGHWA3:user/release-keys"
+  ro.build.id: "SP1A.210812.016.G973FXXSGHWA3"
+  ro.build.display.id: "beyond0ltexx-user 9 SP1A.210812.016 G973FXXSGHWA3 release-keys"
+  ro.build.description: "beyond0ltexx-user 9 SP1A.210812.016 G973FXXSGHWA3 release-keys"
+  ro.build.flavor: "beyond1lteeea-user"
+  ro.build.product: "beyond1lte"
+  ro.build.version.incremental: "G973FXXSGHWA3"
+  ro.build.version.release: "12"
+  ro.build.version.sdk: "31"
+  ro.build.version.security_patch: "2023-05-05"
+  ro.build.tags: "release-keys"
+  ro.build.type: "user"
+  ro.build.user: "dpi"
+  ro.build.host: "SWDH4616"
+  ro.build.PDA: "G973FXXSGHWA3"
+  ro.build.official.release: "true"
+  ro.build.characteristics: "phone"
+
+  # ----- platform / hardware -----
+  ro.board.platform: "exynos5"
+  ro.hardware: "exynos9820"
+  ro.hardware.chipname: "exynos9820"
+  ro.boot.hardware: "exynos9820"
+  ro.serialno: "UTI3UWRMIDIAKTWY"
+  ro.opengles.version: "196610"
+
+  # ----- bootimage (used by some integrity checks) -----
+  ro.product.bootimage.device: "beyond1"
+  ro.product.bootimage.manufacturer: "samsung"
+  ro.product.bootimage.model: "SM-G973F"
+  ro.product.bootimage.name: "beyond1lteeea"
+
+  # ----- Genymotion-specific (kept on user request) -----
+  ro.genymotion.device.version: "1"
+  ro.genymotion.version: "3.1.0"
+  ro.kernel.qemu: "1"
+  ro.debuggable: "1"
+  ro.allow.mock.location: "0"
+  ro.secure: "1"
+  ro.product.first_api_level: "16"
+
+  # ----- carrier / SIM -----
+  persist.gsm.sim.operator_name: "O2"
+  persist.gsm.sim.phone: "+4207224488990"
+  ro.ril.hsxpa: "1"
+  ro.ril.gprsclass: "10"
+
+  # ----- dalvik tuning -----
+  dalvik.vm.heapsize: "256m"
+  dalvik.vm.dex2oat-Xms: "64m"
+  dalvik.vm.dex2oat-Xmx: "512m"
+  dalvik.vm.usejit: "true"
+  dalvik.vm.usejitprofiles: "true"
+  dalvik.vm.lockprof.threshold: "500"
+  dalvik.vm.madvise.vdexfile.size: "104857600"
+  dalvik.vm.madvise.odexfile.size: "104857600"
+  dalvik.vm.madvise.artfile.size: "4294967295"
+
+per_file:
+  /system/vendor/build.prop:
+    ro.product.vendor.brand: "samsung"
+    ro.product.vendor.device: "beyond1"
+    ro.product.vendor.manufacturer: "samsung"
+    ro.product.vendor.model: "SM-G973F"
+    ro.product.vendor.name: "beyond1lteeea"
+    ro.vendor.build.fingerprint: "samsung/beyond1lteeea/beyond1:12/SP1A.210812.016/G973FXXSGHWA3:user/release-keys"
+    ro.vendor.build.id: "SP1A.210812.016.G973FXXSGHWA3"
+    ro.vendor.build.type: "user"
+    ro.vendor.build.tags: "release-keys"
+
+  /system/vendor/odm/etc/build.prop:
+    ro.product.odm.brand: "samsung"
+    ro.product.odm.device: "beyond1"
+    ro.product.odm.manufacturer: "samsung"
+    ro.product.odm.model: "SM-G973F"
+    ro.product.odm.name: "beyond1"
+    ro.odm.build.fingerprint: "samsung/beyond1lteeea/beyond1:12/SP1A.210812.016/G973FXXSGHWA3:user/release-keys"
+    ro.odm.build.id: "SP1A.210812.016.G973FXXSGHWA3"
+    ro.odm.build.type: "user"
+    ro.odm.build.tags: "release-keys"
+
+  /system/vendor/odm_dlkm/etc/build.prop:
+    ro.product.odm_dlkm.brand: "samsung"
+    ro.product.odm_dlkm.device: "beyond1"
+    ro.product.odm_dlkm.manufacturer: "samsung"
+    ro.product.odm_dlkm.model: "SM-G973F"
+    ro.product.odm_dlkm.name: "beyond1"
+    ro.odm_dlkm.build.fingerprint: "samsung/beyond1lteeea/beyond1:12/SP1A.210812.016/G973FXXSGHWA3:user/release-keys"
+    ro.odm_dlkm.build.id: "SP1A.210812.016.G973FXXSGHWA3"
+    ro.odm_dlkm.build.type: "user"
+    ro.odm_dlkm.build.tags: "release-keys"
+
+  /system/vendor/vendor_dlkm/etc/build.prop:
+    ro.product.vendor_dlkm.brand: "samsung"
+    ro.product.vendor_dlkm.device: "beyond1"
+    ro.product.vendor_dlkm.manufacturer: "samsung"
+    ro.product.vendor_dlkm.model: "SM-G973F"
+    ro.product.vendor_dlkm.name: "beyond1"
+    ro.vendor_dlkm.build.fingerprint: "samsung/beyond1lteeea/beyond1:12/SP1A.210812.016/G973FXXSGHWA3:user/release-keys"
+    ro.vendor_dlkm.build.id: "SP1A.210812.016.G973FXXSGHWA3"
+    ro.vendor_dlkm.build.type: "user"
+    ro.vendor_dlkm.build.tags: "release-keys"
+
+  /system/system_ext/etc/build.prop:
+    ro.product.system_ext.brand: "samsung"
+    ro.product.system_ext.device: "beyond1"
+    ro.product.system_ext.manufacturer: "samsung"
+    ro.product.system_ext.model: "SM-G973F"
+    ro.product.system_ext.name: "beyond1lteeea"
+    ro.system_ext.build.fingerprint: "samsung/beyond1lteeea/beyond1:12/SP1A.210812.016/G973FXXSGHWA3:user/release-keys"
+    ro.system_ext.build.id: "SP1A.210812.016.G973FXXSGHWA3"
+    ro.system_ext.build.type: "user"
+    ro.system_ext.build.tags: "release-keys"
+
+  /system/system_dlkm/etc/build.prop:
+    ro.product.system_dlkm.brand: "samsung"
+    ro.product.system_dlkm.device: "beyond1"
+    ro.product.system_dlkm.manufacturer: "samsung"
+    ro.product.system_dlkm.model: "SM-G973F"
+    ro.product.system_dlkm.name: "beyond1"
+    ro.system_dlkm.build.fingerprint: "samsung/beyond1lteeea/beyond1:12/SP1A.210812.016/G973FXXSGHWA3:user/release-keys"
+    ro.system_dlkm.build.id: "SP1A.210812.016.G973FXXSGHWA3"
+    ro.system_dlkm.build.type: "user"
+    ro.system_dlkm.build.tags: "release-keys"
+
+  /system/product/etc/build.prop:
+    ro.product.product.brand: "samsung"
+    ro.product.product.device: "beyond1"
+    ro.product.product.manufacturer: "samsung"
+    ro.product.product.model: "SM-G973F"
+    ro.product.product.name: "beyond1lteeea"
+    ro.product.build.fingerprint: "samsung/beyond1lteeea/beyond1:12/SP1A.210812.016/G973FXXSGHWA3:user/release-keys"
+    ro.product.build.id: "SP1A.210812.016.G973FXXSGHWA3"
+    ro.product.build.type: "user"
+    ro.product.build.tags: "release-keys"

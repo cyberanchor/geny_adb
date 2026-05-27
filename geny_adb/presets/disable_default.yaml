@@ -1,0 +1,31 @@
+# Default 'disable' preset.
+#
+# The toolkit will run `pm disable-user --user 0 <package>` for each
+# entry that is actually installed (silently skipping those that are
+# missing). Add or remove freely; lines starting with `#` are ignored
+# by YAML.
+
+packages:
+  # Multimedia / camera
+  - com.android.camera2
+  - com.android.gallery3d
+
+  # Communications shipped with the AOSP base image
+  - com.android.messaging
+  - com.android.contacts
+  - com.android.phone
+  - com.android.calendar
+
+  # File manager (Genymotion's bundled "Amaze")
+  - com.amaze.filemanager
+
+  # Print / chromium stub / search box
+  - com.android.printspooler
+  - org.chromium.webview_shell
+  - com.android.quicksearchbox
+
+  # Google-shipped duplicates (only present when GApps are installed)
+  - com.google.android.contacts
+
+  # NB: com.android.permissioncontroller is intentionally NOT disabled —
+  # removing it breaks runtime permissions on Android 11+.
